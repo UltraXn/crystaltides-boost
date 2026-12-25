@@ -163,7 +163,7 @@ jobs:
           test "$(ls run/mods | grep -c '^mc-runtime-test-')" -eq 1
 
       - name: Run Minecraft ${{ matrix.mc }} (${{ matrix.loader }})
-        uses: headlesshq/mc-runtime-test@5.0.0
+        uses: headlesshq/mc-runtime-test@5.1.0
         with:
           mc: ${{ matrix.mc }}
           modloader: ${{ matrix.loader }}
