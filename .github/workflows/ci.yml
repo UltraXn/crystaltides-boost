@@ -75,7 +75,7 @@ jobs:
         run: python3 -I tools/check_remap.py $(ls versions/1.21*-fabric/build/libs/*.jar | grep -v -- -sources)
 
       - name: Upload the Fabric jars
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: crystaltides-boost-fabric
           path: |
@@ -113,7 +113,7 @@ jobs:
         run: ./gradlew :${{ matrix.version }}-neoforge:build --console=plain -Dorg.gradle.jvmargs=-Xmx2g $GRADLE_TOOLCHAINS
 
       - name: Upload the NeoForge jar
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: crystaltides-boost-neoforge-${{ matrix.version }}
           path: |
@@ -176,7 +176,7 @@ jobs:
 
       - name: Upload the game log
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: runtime-log-${{ matrix.loader }}-${{ matrix.mc }}
           path: |
